@@ -2,7 +2,9 @@ import React, { useState, useEffect } from "react";
 import io from "socket.io-client";
 import GameBoard from "./components/GameBoard.jsx";
 
-const socket = io("http://localhost:5000");
+const socket = io("https://line-box-ssaw.onrender.com", {
+  transports: ["websocket"], // ensures it works well on production
+});
 
 export default function App() {
   const [roomId, setRoomId] = useState("");
@@ -11,34 +13,6 @@ export default function App() {
   const [error, setError] = useState("");
   const [turn, setTurn] = useState(null);
 
-  // useEffect(() => {
-  //   setPlayerId(socket.id);
-
-  //   socket.on("roomCreated", (id) => {
-  //     setRoomId(id);
-  //   });
-
-  //   socket.on("startGame", ({ players, roomId }) => {
-  //     setJoined(true);
-  //     setTurn(players[0]); // first player starts
-  //     console.log("Game started:", roomId, players);
-  //   });
-
-  //   socket.on("roomError", (msg) => {
-  //     setError(msg);
-  //   });
-
-  //   socket.on("turnUpdate", (nextPlayerId) => {
-  //     setTurn(nextPlayerId);
-  //   });
-
-  //   return () => {
-  //     socket.off("roomCreated");
-  //     socket.off("startGame");
-  //     socket.off("roomError");
-  //     socket.off("turnUpdate");
-  //   };
-  // }, []);
 
   useEffect(() => {
   socket.on("connect", () => {
